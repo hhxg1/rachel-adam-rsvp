@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rachel &amp; Adam — Wedding E-Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFDF9;
+      --ink: #3A2E26;
+      --muted: #6E5D50;
+      --bronze: #9E7B48;
+      --border: rgba(158, 123, 72, 0.35);
+      --border-soft: rgba(158, 123, 72, 0.22);
+      --rose: #7A2326;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px 14px 56px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "EB Garamond", "Noto Serif TC", Georgia, serif;
+      font-size: 17px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 46, 38, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #envelope-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .envelope-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      outline: 1px solid var(--border);
+      outline-offset: -8px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+    }
+    .wax-seal {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: var(--rose);
+      color: #FAF7F2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Noto Serif TC", serif;
+      font-size: 28px;
+    }
+    .open-btn {
+      margin-top: 22px;
+      width: 100%;
+      padding: 13px 20px;
+      background: var(--bronze);
+      color: #FFFDF9;
+      border: none;
+      font-family: "Cinzel", "Noto Serif TC", serif;
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .sheet {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      outline: 1px solid var(--border);
+      outline-offset: -8px;
+      padding: 52px 34px 44px;
+      box-shadow: 0 18px 48px rgba(58, 46, 38, 0.06);
+      position: relative;
+    }
+
+    .corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--ink);
+      border-style: solid;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .corner.tl { top: 14px; left: 14px; border-width: 1px 0 0 1px; }
+    .corner.tr { top: 14px; right: 14px; border-width: 1px 1px 0 0; }
+    .corner.bl { bottom: 14px; left: 14px; border-width: 0 0 1px 1px; }
+    .corner.br { bottom: 14px; right: 14px; border-width: 0 1px 1px 0; }
+
+    .amp-alt {
+      font-family: "Cinzel", Georgia, serif;
+      font-style: normal;
+      font-weight: 400;
+      color: var(--bronze);
+      margin: 0 10px;
+      font-size: 0.78em;
+      position: relative;
+      top: -0.05em;
+    }
+
+    .crest-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 10px;
+    }
+    .crest-line {
+      width: 58px;
+      height: 1px;
+      background: var(--border);
+    }
+    .monogram {
+      width: 54px;
+      height: 54px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Cinzel", serif;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .monogram .m-amp { color: var(--bronze); margin: 0 2px; font-size: 12px; }
+    .date-micro {
+      text-align: center;
+      font-family: "Cinzel", serif;
+      font-size: 12.5px;
+      letter-spacing: 0.24em;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .xi-circle {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(122, 35, 38, 0.45);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      color: var(--rose);
+      font-size: 22px;
+    }
+
+    .eyebrow {
+      text-align: center;
+      font-family: "Cinzel", serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.9;
+    }
+    .eyebrow-zh {
+      text-align: center;
+      font-size: 16px;
+      color: var(--muted);
+      letter-spacing: 0.2em;
+      margin-top: 6px;
+    }
+
+    h1 {
+      text-align: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 42px;
+      font-weight: 500;
+      margin: 20px 0 6px;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+    }
+    .names-zh {
+      text-align: center;
+      font-size: 24px;
+      letter-spacing: 0.16em;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .divider {
+      width: 96px;
+      height: 1px;
+      background: var(--border);
+      margin: 26px auto;
+    }
+
+    .block { text-align: center; margin: 22px 0; }
+    .venue-title {
+      font-family: "Cinzel", serif;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .date-en {
+      font-family: "Cinzel", serif;
+      font-size: 18.5px;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .date-zh {
+      font-size: 16.5px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+    .en { font-size: 18px; color: var(--ink); font-weight: 500; line-height: 1.55; }
+    .zh { font-size: 16px; color: var(--muted); line-height: 1.65; margin-top: 2px; }
+
+    .schedule {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 24px 0;
+      text-align: center;
+    }
+    .slot { border: 1px solid var(--border-soft); padding: 16px 8px; background: var(--bg); }
+    .slot .time { font-family: "Cinzel", serif; font-size: 17px; color: var(--bronze); font-weight: 600; }
+    .slot .label-en { font-size: 16px; color: var(--ink); margin-top: 3px; }
+    .slot .label-zh { font-size: 14.5px; color: var(--muted); }
+
+    .map-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin: 24px 0 8px;
+    }
+    .map-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 230px;
+      padding: 11px 20px;
+      border: 1px solid var(--bronze);
+      color: var(--ink);
+      text-decoration: none;
+      background: var(--card);
+    }
+    .map-btn span:first-child { font-size: 15.5px; font-weight: 600; color: var(--ink); }
+    .map-btn span:last-child { font-size: 14px; color: var(--muted); margin-top: 2px; }
+
+    section.panel {
+      margin-top: 28px;
+      padding: 24px 22px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg);
+    }
+    section.panel h2 {
+      margin: 0 0 12px;
+      font-family: "Cinzel", "Noto Serif TC", serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--bronze);
+      text-align: center;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    section.panel h2 .sub-zh {
+      display: block;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+      text-transform: none;
+    }
+    .warm-note-text { text-align: center; }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    label { display: block; font-size: 14.5px; margin-bottom: 4px; color: var(--muted); }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 16px;
+      border-radius: 2px;
+    }
+    input.invalid { border-color: var(--rose); }
+
+    button.primary {
+      width: 100%;
+      padding: 13px 18px;
+      background: var(--bronze);
+      color: #FFFDF9;
+      border: none;
+      font-family: inherit;
+      font-size: 17px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      margin-top: 6px;
+      border-radius: 2px;
+    }
+    button.whatsapp-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 12px 16px;
+      background: #25D366;
+      color: #FFFFFF;
+      border: none;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .status {
+      margin-top: 14px;
+      font-size: 15.5px;
+      color: var(--ink);
+      white-space: pre-line;
+      text-align: center;
+      line-height: 1.65;
+    }
+    .status.error { color: var(--rose); font-weight: 500; }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 28px;
+      font-family: "Cinzel", "Noto Serif TC", serif;
+      font-size: 13.5px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .footer-note .amp-alt { margin: 0 4px; font-size: 0.9em; }
+
+    @media (max-width: 580px) {
+      .schedule, .row { grid-template-columns: 1fr; }
+      .sheet { padding: 36px 20px 32px; }
+      h1 { font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="envelope-overlay" role="dialog" aria-modal="true" aria-label="Open Wedding Invitation">
+    <div class="envelope-card">
+      <div class="wax-seal">囍</div>
+      <div class="eyebrow">Wedding E-Invitation</div>
+      <div class="eyebrow-zh">電子喜帖</div>
+      <h1 style="font-size:32px; margin:12px 0 4px;">Rachel <span class="amp-alt">&amp;</span> Adam</h1>
+      <div class="names-zh" style="font-size:19px; margin-bottom:10px;">黃樂欣 <span class="amp-alt">&amp;</span> 趙健富</div>
+      <div class="zh">5 January 2027 · The Peninsula Hong Kong</div>
+      <button id="open-invitation-btn" class="open-btn" type="button">Open Invitation · 打開喜帖</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+
+    <div class="crest-row">
+      <span class="crest-line"></span>
+      <div class="monogram">R<span class="m-amp">&amp;</span>A</div>
+      <span class="crest-line"></span>
+    </div>
+    <div class="date-micro">05 · 01 · 2027</div>
+
+    <div class="xi-circle">囍</div>
+
+    <div class="eyebrow">Request the Honour of Your Presence at Their Wedding</div>
+    <div class="eyebrow-zh">謹訂</div>
+
+    <h1>Rachel <span class="amp-alt">&amp;</span> Adam</h1>
+    <div class="names-zh">黃樂欣 <span class="amp-alt">&amp;</span> 趙健富</div>
+
+    <div class="divider"></div>
+
+    <div class="block">
+      <div class="date-en">TUESDAY, 5 JANUARY 2027</div>
+      <div class="date-zh">公曆二零二七年一月五日（星期二）<br />農曆丙午年十一月廿八日</div>
+    </div>
+
+    <div class="block">
+      <div class="venue-title">Morning · 早上出入門</div>
+      <div class="en">Approx. 9:00 – 9:30 AM </div>
+      <div class="en" style="margin-top:2px;">8/F, Wen Po Mansion, 60 Ho Man Tin Street</div>
+      <div class="zh">何文田街60號文寶閣8樓</div>
+    </div>
+
+    <div class="block">
+      <div class="venue-title">Evening Banquet · 婚禮晚宴</div>
+      <div class="en">Salisbury Room, M2 Floor, The Peninsula Hong Kong</div>
+      <div class="zh">九龍尖沙咀梳士巴利道 香港半島酒店閣樓二層利士廳</div>
+      <div class="en" style="font-size:15.5px; margin-top:6px;">MTR Tsim Sha Tsui Exit E / East Tsim Sha Tsui Exit L3</div>
+      <div class="zh" style="font-size:15px; margin-top:1px;">尖沙咀站 E 出口 / 尖東站 L3 出口</div>
+    </div>
+
+    <div class="schedule">
+      <div class="slot">
+        <div class="time">6:30 PM</div>
+        <div class="label-en">Reception</div>
+        <div class="label-zh">恭候</div>
+      </div>
+      <div class="slot">
+        <div class="time">7:30 PM</div>
+        <div class="label-en">Ceremony</div>
+        <div class="label-zh">入席及證婚</div>
+      </div>
+      <div class="slot">
+        <div class="time">8:00 PM</div>
+        <div class="label-en">Banquet</div>
+        <div class="label-zh">開席</div>
+      </div>
+    </div>
+
+    <div class="map-actions">
+      <a class="map-btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=60+Ho+Man+Tin+Street,+Hong+Kong">
+        <span>Google Map · Wen Po Mansion</span>
+        <span>開啟地圖 · 何文田文寶閣</span>
+      </a>
+      <a class="map-btn" target="_blank" rel="noopener" href="https://maps.google.com/?q=The+Peninsula+Hong+Kong">
+        <span>Google Map · The Peninsula</span>
+        <span>開啟地圖 · 香港半島酒店</span>
+      </a>
+    </div>
+
+    <section class="panel">
+      <h2>Warm Notes<span class="sub-zh">溫馨提示</span></h2>
+      <div class="warm-note-text">
+        <div class="en">Car park space is limited. Please check with us in advance.</div>
+        <div class="zh">車位有限，請提前向我們查詢。</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>RSVP<span class="sub-zh">Kindly RSVP to Eva · 請回覆予 Eva</span></h2>
+      <form id="rsvp-form" novalidate>
+        <div class="row">
+          <div>
+            <label for="guest-name">Guest Name / 賓客姓名 *</label>
+            <input id="guest-name" name="name" required />
+          </div>
+          <div>
+            <label for="session">Attendance / 出席時段</label>
+            <select id="session" name="session">
+              <option value="早晚均出席">Morning &amp; Evening / 早晚均出席</option>
+              <option value="只出席早上">Morning Only / 只出席早上</option>
+              <option value="只出席晚宴">Evening Only / 只出席晚宴</option>
+              <option value="未克出席">Unable to Attend / 未克出席</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="adults">Adults / 大人人數</label>
+            <input id="adults" name="adults" type="number" min="0" value="1" required />
+          </div>
+          <div>
+            <label for="children">Children / 小孩人數</label>
+            <input id="children" name="children" type="number" min="0" value="0" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="parking">Parking Needed / 需要車位</label>
+            <select id="parking" name="parking">
+              <option value="不需要">No / 不需要</option>
+              <option value="需要">Yes / 需要</option>
+            </select>
+          </div>
+          <div>
+            <label for="notes">Notes / 備註</label>
+            <input id="notes" name="notes" />
+          </div>
+        </div>
+
+        <button class="primary" type="submit">Submit RSVP · 送出回覆</button>
+      </form>
+
+      <div id="status" class="status" aria-live="polite"></div>
+      <button id="whatsapp-btn" class="whatsapp-btn" type="button" hidden>WhatsApp Eva · 傳送予 Eva</button>
+    </section>
+
+    <div class="footer-note">
+      Rachel <span class="amp-alt">&amp;</span> Adam · 5 January 2027
+    </div>
+  </main>
+
+  <script>
+    const EVA_WHATSAPP_NUMBER = ""; // e.g. "85291234567"
+    const overlay = document.getElementById("envelope-overlay");
+    const openBtn = document.getElementById("open-invitation-btn");
+    const nameInput = document.getElementById("guest-name");
+    const form = document.getElementById("rsvp-form");
+    const statusEl = document.getElementById("status");
+    const whatsappBtn = document.getElementById("whatsapp-btn");
+    let latestMessage = "";
+
+    openBtn.addEventListener("click", () => overlay.classList.add("hidden"));
+    nameInput.addEventListener("input", () => {
+      nameInput.classList.remove("invalid");
+      if (statusEl.classList.contains("error")) {
+        statusEl.textContent = "";
+        statusEl.classList.remove("error");
+      }
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = nameInput.value.trim();
+      if (!name) {
+        nameInput.classList.add("invalid");
+        nameInput.focus();
+        whatsappBtn.hidden = true;
+        statusEl.classList.add("error");
+        statusEl.textContent = "Please enter your name first.\n請先填寫賓客姓名。";
+        return;
+      }
+
+      const session = document.getElementById("session").value;
+      const adults = Math.max(0, Number(document.getElementById("adults").value || 0));
+      const children = Math.max(0, Number(document.getElementById("children").value || 0));
+      const parking = document.getElementById("parking").value;
+      const notes = document.getElementById("notes").value.trim();
+
+      const lines = [
+        `姓名：${name}`,
+        `時段：${session}`,
+        `人數：大人 ${adults}、小孩 ${children}`,
+        `車位：${parking}`
+      ];
+      if (notes) lines.push(`備註：${notes}`);
+      latestMessage = lines.join("\n");
+
+      statusEl.classList.remove("error");
+      statusEl.textContent = "Ready to send.\n請按下方按鈕傳送予 Eva。";
+      whatsappBtn.hidden = false;
+    });
+
+    whatsappBtn.addEventListener("click", () => {
+      if (!latestMessage) return;
+      const encoded = encodeURIComponent(latestMessage);
+      const url = EVA_WHATSAPP_NUMBER
+        ? `https://wa.me/${EVA_WHATSAPP_NUMBER}?text=${encoded}`
+        : `https://wa.me/?text=${encoded}`;
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>

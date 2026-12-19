@@ -364,6 +364,43 @@
       .sheet { padding: 36px 20px 32px; }
       h1 { font-size: 34px; }
     }
+    /* Refined Fine Art Wedding Website */
+:root {
+  --bg: #FAF7F2;
+  --card: #FFFDF9;
+  --ink: #3A2E26;
+  --muted: #756A60;
+  --bronze: #9E7B48;
+}
+body { line-height: 1.7; }
+.sheet { box-shadow: 0 12px 42px rgba(58,46,38,.035); }
+.block { margin: 36px 0 48px; }
+.divider { width: 78px; margin: 34px auto 40px; }
+.date-en { font-size: clamp(15px,3.8vw,19px); letter-spacing: .105em; font-weight: 400; line-height: 1.7; }
+.date-zh { font-size: 15px; line-height: 2.05; margin-top: 14px; letter-spacing: .035em; }
+.venue-title { font-size: 12px; letter-spacing: .2em; font-weight: 500; margin-bottom: 19px; }
+.block .en { font-size: 17px; font-weight: 400; line-height: 1.65; }
+.block .zh { font-size: 14.5px; line-height: 1.9; margin-top: 7px; }
+.block .venue-title + .en { font-size: 21px; font-weight: 500; }
+.block .en[style*="15.5px"] { font-size: 14px !important; margin-top: 21px !important; color: var(--muted); }
+.block .zh[style*="15px"] { font-size: 13.5px !important; }
+.schedule { gap: 0; margin: 40px 0; }
+.slot { background: transparent; border: 0; border-right: 1px solid var(--border-soft); padding: 14px 7px; }
+.slot:last-child { border-right: 0; }
+.slot .time { font-family: "Cormorant Garamond",serif; font-size: 27px; font-weight: 500; }
+.slot .label-en { font-size: 17px; }
+.slot .label-zh { font-size: 13.5px; }
+@media (max-width:580px) {
+  body { padding: 12px 8px 32px; }
+  .sheet { padding: 42px 23px 36px; }
+  .block { margin: 36px 0 52px; }
+  .schedule { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; }
+  .slot .time { font-size: clamp(18px,5vw,25px); }
+  .slot .label-en { font-size: 14px; }
+  .slot .label-zh { font-size: 12px; }
+  .row { grid-template-columns: 1fr; }
+  .map-btn { min-width: 0; width: 100%; }
+}
   </style>
 </head>
 <body>
@@ -390,7 +427,7 @@
       <div class="monogram">R<span class="m-amp">&amp;</span>A</div>
       <span class="crest-line"></span>
     </div>
-    <div class="date-micro">05 · 01 · 2027</div>
+    <div class="date-micro">05 JAN 2027</div>
 
     <div class="xi-circle">囍</div>
 

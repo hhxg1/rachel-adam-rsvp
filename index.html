@@ -577,6 +577,15 @@ body { line-height: 1.7; }
     font-size: 11px;
   }
 }
+    section.panel h2 .sub-zh {
+  font-family: "EB Garamond", "Noto Serif TC", serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.9;
+  text-transform: none;
+  margin-top: 10px;
+}
   </style>
 </head>
 <body>
@@ -615,7 +624,7 @@ body { line-height: 1.7; }
 
     <div class="divider"></div>
 
-{`<div class="block">
+<div class="block">
   <div class="date-en">TUESDAY, 5 JANUARY 2027</div>
   <div class="date-zh">
     <div>公曆二零二七年一月五日</div>
@@ -643,19 +652,22 @@ body { line-height: 1.7; }
   </div>
   <div class="event-time">6:30 PM · Reception</div>
   <div class="event-address">
-    Salisbury Room, M2 Floor, The Peninsula Hong Kong
-  </div>
-  <div class="event-address-zh">
-    九龍尖沙咀梳士巴利道 香港半島酒店閣樓二層利士廳
-  </div>
+  The Peninsula Hong Kong<br>
+  Salisbury Room · M2 Floor
+</div>
+
+<div class="event-address-zh">
+  香港半島酒店 · 閣樓二層利士廳<br>
+  九龍尖沙咀梳士巴利道
+</div>
   <div class="transport-info">
     MTR Tsim Sha Tsui Exit E / East Tsim Sha Tsui Exit L3
     <div>尖沙咀站 E 出口 / 尖東站 L3 出口</div>
   </div>
-</div>`}
+</div>
     <div class="schedule">
       <div class="slot">
-        <div class="time">6:30 PM</div>
+        <div class="time">From 6:30 PM</div>
         <div class="label-en">Reception</div>
         <div class="label-zh">恭候</div>
       </div>
@@ -688,7 +700,13 @@ body { line-height: 1.7; }
 </p>
 
     <section class="panel">
-      <h2>RSVP<span class="sub-zh">Kindly RSVP to Eva · 請回覆予 Eva</span></h2>
+      <h2>
+  RSVP
+  <span class="sub-zh">
+    Kindly RSVP to Eva<br>
+    請回覆予 Eva
+  </span>
+</h2>
       <form id="rsvp-form" novalidate>
         <div class="row">
           <div>
